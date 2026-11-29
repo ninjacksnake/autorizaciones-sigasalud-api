@@ -1,0 +1,16 @@
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/bin/Debug/net10.0/SigaSaludAutorizacion.Application.deps.json
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/bin/Debug/net10.0/SigaSaludAutorizacion.Application.dll
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/bin/Debug/net10.0/SigaSaludAutorizacion.Application.pdb
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/bin/Debug/net10.0/SigaSaludAutorizacion.Domain.dll
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/bin/Debug/net10.0/SigaSaludAutorizacion.Domain.pdb
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSaludAutorizacion.Application.csproj.AssemblyReference.cache
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSaludAutorizacion.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSaludAutorizacion.Application.AssemblyInfoInputs.cache
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSaludAutorizacion.Application.AssemblyInfo.cs
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSaludAutorizacion.Application.csproj.CoreCompileInputs.cache
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSaludAutorizacion.Application.sourcelink.json
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSalu.9FB88A2F.Up2Date
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSaludAutorizacion.Application.dll
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/refint/SigaSaludAutorizacion.Application.dll
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/SigaSaludAutorizacion.Application.pdb
+/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/obj/Debug/net10.0/ref/SigaSaludAutorizacion.Application.dll

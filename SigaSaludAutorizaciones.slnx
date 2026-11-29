@@ -5,4 +5,10 @@
     <Project Path="src/SigaSaludAutorizacion.Domain/SigaSaludAutorizacion.Domain.csproj" />
     <Project Path="src/SigaSaludAutorizacion.Infrastructure/SigaSaludAutorizacion.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SigaSaludAutorizacion.Api.Tests/SigaSaludAutorizacion.Api.Tests.csproj" />
+    <Project Path="tests/SigaSaludAutorizacion.Application.Tests/SigaSaludAutorizacion.Application.Tests.csproj" />
+    <Project Path="tests/SigaSaludAutorizacion.Domain.Tests/SigaSaludAutorizacion.Domain.Tests.csproj" />
+    <Project Path="tests/SigaSaludAutorizacion.Infrastructure.Tests/SigaSaludAutorizacion.Infrastructure.Tests.csproj" />
+  </Folder>
 </Solution>

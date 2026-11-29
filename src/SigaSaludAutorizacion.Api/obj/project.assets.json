@@ -36,6 +36,43 @@
             "related": ".pdb;.xml"
           }
         }
+      },
+      "SigaSaludAutorizacion.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "SigaSaludAutorizacion.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/SigaSaludAutorizacion.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SigaSaludAutorizacion.Application.dll": {}
+        }
+      },
+      "SigaSaludAutorizacion.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/SigaSaludAutorizacion.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SigaSaludAutorizacion.Domain.dll": {}
+        }
+      },
+      "SigaSaludAutorizacion.Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "SigaSaludAutorizacion.Application": "1.0.0",
+          "SigaSaludAutorizacion.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/SigaSaludAutorizacion.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SigaSaludAutorizacion.Infrastructure.dll": {}
+        }
       }
     }
   },
@@ -75,11 +112,28 @@
         "microsoft.openapi.2.0.0.nupkg.sha512",
         "microsoft.openapi.nuspec"
       ]
+    },
+    "SigaSaludAutorizacion.Application/1.0.0": {
+      "type": "project",
+      "path": "../SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj",
+      "msbuildProject": "../SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj"
+    },
+    "SigaSaludAutorizacion.Domain/1.0.0": {
+      "type": "project",
+      "path": "../SigaSaludAutorizacion.Domain/SigaSaludAutorizacion.Domain.csproj",
+      "msbuildProject": "../SigaSaludAutorizacion.Domain/SigaSaludAutorizacion.Domain.csproj"
+    },
+    "SigaSaludAutorizacion.Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "../SigaSaludAutorizacion.Infrastructure/SigaSaludAutorizacion.Infrastructure.csproj",
+      "msbuildProject": "../SigaSaludAutorizacion.Infrastructure/SigaSaludAutorizacion.Infrastructure.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "Microsoft.AspNetCore.OpenApi >= 10.0.3"
+      "Microsoft.AspNetCore.OpenApi >= 10.0.3",
+      "SigaSaludAutorizacion.Application >= 1.0.0",
+      "SigaSaludAutorizacion.Infrastructure >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -106,7 +160,14 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj": {
+              "projectPath": "/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj"
+            },
+            "/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Infrastructure/SigaSaludAutorizacion.Infrastructure.csproj": {
+              "projectPath": "/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Infrastructure/SigaSaludAutorizacion.Infrastructure.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
