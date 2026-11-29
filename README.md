@@ -47,3 +47,18 @@
   Fluent Validation
   Docker
   kubernetes
+
+
+# Arquitectura.
+  Arquitectura Limpia:
+  ASP.Net core  Para la Api
+  Controladores - Middleware - Jwt - OpenApi
+
+  Aplicación:
+  CQRS - MediatR - Validators - UseCases
+
+  InfraEstrtura:
+  EF Core - SQl Server - JWT - Messaging - Observability
+
+  SQL Server
+  Persistencia - Transacciones.
