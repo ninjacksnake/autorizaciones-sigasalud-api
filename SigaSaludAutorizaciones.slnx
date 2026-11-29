@@ -1,2 +1,8 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SigaSaludAutorizacion.Api/SigaSaludAutorizacion.Api.csproj" />
+    <Project Path="src/SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj" />
+    <Project Path="src/SigaSaludAutorizacion.Domain/SigaSaludAutorizacion.Domain.csproj" />
+    <Project Path="src/SigaSaludAutorizacion.Infrastructure/SigaSaludAutorizacion.Infrastructure.csproj" />
+  </Folder>
 </Solution>

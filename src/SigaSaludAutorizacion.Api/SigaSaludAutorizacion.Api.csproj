@@ -10,4 +10,9 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\SigaSaludAutorizacion.Application\SigaSaludAutorizacion.Application.csproj" />
+    <ProjectReference Include="..\SigaSaludAutorizacion.Infrastructure\SigaSaludAutorizacion.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

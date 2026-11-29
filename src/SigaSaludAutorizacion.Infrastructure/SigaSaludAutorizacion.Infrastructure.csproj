@@ -1,5 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <ItemGroup>
+    <ProjectReference Include="..\SigaSaludAutorizacion.Application\SigaSaludAutorizacion.Application.csproj" />
+    <ProjectReference Include="..\SigaSaludAutorizacion.Domain\SigaSaludAutorizacion.Domain.csproj" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

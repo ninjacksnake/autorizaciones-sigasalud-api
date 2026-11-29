@@ -50,15 +50,68 @@
 
 
 # Arquitectura.
-  Arquitectura Limpia:
-  ASP.Net core  Para la Api
-  Controladores - Middleware - Jwt - OpenApi
+    Arquitectura Limpia:
+    ASP.Net core  Para la Api
+    Controladores - Middleware - Jwt - OpenApi
 
-  Aplicación:
-  CQRS - MediatR - Validators - UseCases
+    Aplicación:
+    CQRS - MediatR - Validators - UseCases
 
-  InfraEstrtura:
-  EF Core - SQl Server - JWT - Messaging - Observability
+    InfraEstrtura:
+    EF Core - SQl Server - JWT - Messaging - Observability
 
-  SQL Server
-  Persistencia - Transacciones.
+    SQL Server
+    Persistencia - Transacciones.
+
+# Estructura:
+    HealthAuthorization/
+    │
+    ├── src/
+    │   ├── HealthAuthorization.Api/
+    │   │   ├── Controllers/
+    │   │   ├── Middleware/
+    │   │   ├── Extensions/
+    │   │   └── Program.cs
+    │   │
+    │   ├── HealthAuthorization.Application/
+    │   │   ├── Abstractions/
+    │   │   ├── Features/
+    │   │   │   └── Authorizations/
+    │   │   │       ├── Commands/
+    │   │   │       ├── Queries/
+    │   │   │       └── DTOs/
+    │   │   ├── Behaviors/
+    │   │   └── DependencyInjection.cs
+    │   │
+    │   ├── HealthAuthorization.Domain/
+    │   │   ├── Entities/
+    │   │   ├── Enums/
+    │   │   ├── ValueObjects/
+    │   │   ├── Events/
+    │   │   └── Exceptions/
+    │   │
+    │   └── HealthAuthorization.Infrastructure/
+    │       ├── Persistence/
+    │       │   ├── Context/
+    │       │   ├── Configurations/
+    │       │   ├── Migrations/
+    │       │   └── Seed/
+    │       ├── Repositories/
+    │       ├── Messaging/
+    │       └── DependencyInjection.cs
+    │
+    ├── tests/
+    │   ├── HealthAuthorization.Domain.Tests/
+    │   ├── HealthAuthorization.Infrastructure.Tests/
+    │   ├── HealthAuthorization.Application.Tests/
+    │   ├── HealthAuthorization.Api.Tests/
+    │   └── HealthAuthorization.Architecture.Tests/
+    │
+    ├── docker-compose.yml
+    ├── Dockerfile
+    ├── .gitignore
+    └── HealthAuthorization.sln
+
+  # Metdologia:
+    TDD ( RED - GREEN - REFACTOR )
+    DDD

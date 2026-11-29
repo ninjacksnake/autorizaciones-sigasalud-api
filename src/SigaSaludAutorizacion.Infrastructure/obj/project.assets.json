@@ -1,11 +1,49 @@
 {
   "version": 3,
   "targets": {
-    "net10.0": {}
+    "net10.0": {
+      "SigaSaludAutorizacion.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "SigaSaludAutorizacion.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/SigaSaludAutorizacion.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SigaSaludAutorizacion.Application.dll": {}
+        }
+      },
+      "SigaSaludAutorizacion.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/SigaSaludAutorizacion.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SigaSaludAutorizacion.Domain.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "SigaSaludAutorizacion.Application/1.0.0": {
+      "type": "project",
+      "path": "../SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj",
+      "msbuildProject": "../SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj"
+    },
+    "SigaSaludAutorizacion.Domain/1.0.0": {
+      "type": "project",
+      "path": "../SigaSaludAutorizacion.Domain/SigaSaludAutorizacion.Domain.csproj",
+      "msbuildProject": "../SigaSaludAutorizacion.Domain/SigaSaludAutorizacion.Domain.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net10.0": []
+    "net10.0": [
+      "SigaSaludAutorizacion.Application >= 1.0.0",
+      "SigaSaludAutorizacion.Domain >= 1.0.0"
+    ]
   },
   "packageFolders": {
     "/Users/michaelfermin/.nuget/packages/": {}
@@ -31,7 +69,14 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj": {
+              "projectPath": "/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Application/SigaSaludAutorizacion.Application.csproj"
+            },
+            "/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Domain/SigaSaludAutorizacion.Domain.csproj": {
+              "projectPath": "/Users/michaelfermin/Desktop/development/DotNet Projects/SIGASALUD-API/src/SigaSaludAutorizacion.Domain/SigaSaludAutorizacion.Domain.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
