@@ -22,7 +22,7 @@ public sealed class AuthorizationDetail
     {
        if (ServiceTypeId == Guid.Empty)
         throw new DomainException("ServiceTypeId no puede estar vacio ");
-       if (ClaimedAmount <= 0)
+       if (ClaimedAmount < 0) // Validación de monto reclamado negativo menor a cero
         throw new DomainException("ClaimedAmount no puede ser menor o igual a cero");
        if(decimal.Round(ClaimedAmount, 2) != ClaimedAmount)
         throw new DomainException("ClaimedAmount debe tener como máximo 2 decimales");

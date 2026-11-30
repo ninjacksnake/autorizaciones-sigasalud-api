@@ -138,3 +138,4 @@
     1- Una autorizacion no puede crearse sin detalles(servicios), pero debe estar abierta a recibir mas servicios despues de creada.
     2- Una autorizacion debe tener un porcentaje del 30% asumida por el cliente y 70% por la aseguradora.
     3- Una autorizacion debe tener un estado de Activacion (IsActive), los registros no se eliminan.
+    4- Los montos no pueden ser negativos, pero que pasa si son 0, se dejara permitido por el momento.

@@ -11,7 +11,6 @@ public Guid Id { get; private set; }
     public bool IsActive { get; private set; }
     public DateTime CreatedAt { get; private set; } // Fecha de creación de la autorización Formato UTC
     public IReadOnlyCollection<AuthorizationDetail> Details => _details.AsReadOnly();
-
     private Authorization() { }
 
     private Authorization(
@@ -19,11 +18,12 @@ public Guid Id { get; private set; }
         Guid providerId,
         IEnumerable<AuthorizationDetail> details)
     {
+        var detailsList = details?.ToList() ?? new List<AuthorizationDetail>();
         if (affiliateId == Guid.Empty)
             throw new DomainException("AffiliateId no puede estar vacio ");
         if (providerId == Guid.Empty)
             throw new DomainException("ProviderId no puede estar vacio ");
-        if (details == null || !details.Any())
+        if (details == null || detailsList.Count == 0)
             throw new DomainException("DUna autorización debe tener al menos un detalle de autorización");
 
         Id = Guid.NewGuid();

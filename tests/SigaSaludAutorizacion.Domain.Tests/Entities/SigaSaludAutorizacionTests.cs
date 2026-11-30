@@ -1,6 +1,7 @@
 
 using SigaSaludAutorizacion.Domain.Entities;
 using SigaSaludAutorizacion.Domain.Exceptions;
+using SigaSaludAutorizacion.Domain.Policies;
 using Xunit;    
 
 namespace SigaSaludAutorizacion.Domain.Tests.Entities;
@@ -18,4 +19,79 @@ public class SigaSaludAutorizacionTests
          Authorization.Create(affiliateId, providerId, details));
     }
 
+    [Fact]
+    public void Create_WithValidDetails_ShouldCreateActiveAuthorization()
+    {
+        // Arrange
+        var details = AuthorizationDetail.Create(
+            Guid.NewGuid(), 
+            1000m, 
+            CostSharingPolicy.Standard);
+
+        //  Act
+        var authorization = Authorization.Create(
+            Guid.NewGuid(), 
+            Guid.NewGuid(), 
+            new[] { details });
+    
+        // Assert
+        Assert.NotEqual(Guid.Empty, authorization.Id);
+        Assert.True(authorization.IsActive);
+        Assert.Single(authorization.Details);
+    }
+
+    [Fact]
+    public void Create_WithInvalidAffiliateId_ShouldThrowDomainException()
+    {
+        var providerId = Guid.NewGuid();
+        var details = AuthorizationDetail.Create(
+            Guid.NewGuid(), 
+            1000m, 
+            CostSharingPolicy.Standard);
+
+        var exception = Assert.Throws<DomainException>(() =>
+         Authorization.Create(Guid.Empty, providerId, new[] { details }));
+    }
+
+
+[Fact]
+public void AddDetail_ShouldAddNewService()
+    {
+      var firstDetail = AuthorizationDetail.Create(
+            Guid.NewGuid(), 
+            1000m, 
+            CostSharingPolicy.Standard);
+
+        var authorization = Authorization.Create(
+            Guid.NewGuid(), 
+            Guid.NewGuid(), 
+            new[] { firstDetail });
+
+        var secondDetail = AuthorizationDetail.Create(
+            Guid.NewGuid(), 
+            500m, 
+            CostSharingPolicy.Standard);
+
+        authorization.AddDetail(secondDetail);
+
+        Assert.Equal(2, authorization.Details.Count);  
+    }
+
+    [Fact]
+    public void Deactivate_ShouldSetIsActiveToFalse()
+    {
+        var detail = AuthorizationDetail.Create(
+            Guid.NewGuid(), 
+            1000m, 
+            CostSharingPolicy.Standard);
+
+        var authorization = Authorization.Create(
+            Guid.NewGuid(), 
+            Guid.NewGuid(), 
+            new[] { detail });
+
+        authorization.Deactivate();
+
+        Assert.False(authorization.IsActive);
+    }
 }

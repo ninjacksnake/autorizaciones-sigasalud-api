@@ -67,7 +67,7 @@ public class SigaSaludAutorizacionDetailTest
         // Act 
         var detail = AuthorizationDetail.Create(
                 serviceTypeId, 
-                100.01m, 
+                0m, 
                 _policy);
     // Assert
         Assert.Equal(0m, detail.ArsAmount);
