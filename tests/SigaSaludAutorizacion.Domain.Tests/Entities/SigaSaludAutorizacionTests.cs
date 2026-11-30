@@ -1,7 +1,7 @@
-using System.Net;
+
 using SigaSaludAutorizacion.Domain.Entities;
 using SigaSaludAutorizacion.Domain.Exceptions;
-using Xunit;
+using Xunit;    
 
 namespace SigaSaludAutorizacion.Domain.Tests.Entities;
 
@@ -12,10 +12,10 @@ public class SigaSaludAutorizacionTests
     {
         var affiliateId = Guid.NewGuid();
         var providerId = Guid.NewGuid();
-        var details = Array.Empty<SigaSaludAutorizacionDetail>();
+        var details = Array.Empty<AuthorizationDetail>();
 
         var exception = Assert.Throws<DomainException>(() =>
-         new Authorization.Create(affiliateId, providerId, details));
+         Authorization.Create(affiliateId, providerId, details));
     }
 
 }
