@@ -64,16 +64,16 @@
     Persistencia - Transacciones.
 
 # Estructura:
-    HealthAuthorization/
+    SIGASALUD-API/
     │
     ├── src/
-    │   ├── HealthAuthorization.Api/
+    │   ├── SigaSaludAutorizacion.Api/
     │   │   ├── Controllers/
     │   │   ├── Middleware/
     │   │   ├── Extensions/
     │   │   └── Program.cs
     │   │
-    │   ├── HealthAuthorization.Application/
+    │   ├── SigaSaludAutorizacion.Application/
     │   │   ├── Abstractions/
     │   │   ├── Features/
     │   │   │   └── Authorizations/
@@ -83,14 +83,14 @@
     │   │   ├── Behaviors/
     │   │   └── DependencyInjection.cs
     │   │
-    │   ├── HealthAuthorization.Domain/
+    │   ├── SigaSaludAutorizacion.Domain/
     │   │   ├── Entities/
     │   │   ├── Enums/
     │   │   ├── ValueObjects/
     │   │   ├── Events/
     │   │   └── Exceptions/
     │   │
-    │   └── HealthAuthorization.Infrastructure/
+    │   └── SigaSaludAutorizacion.Infrastructure/
     │       ├── Persistence/
     │       │   ├── Context/
     │       │   ├── Configurations/
@@ -101,17 +101,36 @@
     │       └── DependencyInjection.cs
     │
     ├── tests/
-    │   ├── HealthAuthorization.Domain.Tests/
-    │   ├── HealthAuthorization.Infrastructure.Tests/
-    │   ├── HealthAuthorization.Application.Tests/
-    │   ├── HealthAuthorization.Api.Tests/
-    │   └── HealthAuthorization.Architecture.Tests/
+    │   ├── SigaSaludAutorizacion.Domain.Tests/
+    │   ├── SigaSaludAutorizacion.Infrastructure.Tests/
+    │   ├── SigaSaludAutorizacion.Application.Tests/
+    │   ├── SigaSaludAutorizacion.Api.Tests/
+    │   └── SigaSaludAutorizacion.Architecture.Tests/
     │
     ├── docker-compose.yml
     ├── Dockerfile
     ├── .gitignore
-    └── HealthAuthorization.sln
+    └── SigaSaludAutorizaciones.sln
 
   # Metdologia:
     TDD ( RED - GREEN - REFACTOR )
     DDD
+
+
+  ## Modelo de Dominio (TDD)
+   # Caso 1 ( Autorizacion - Detalle. )
+     Autorizaciones --> DetallesDeAutorizacion.
+
+     ARS = 70%
+     AFILIADO = 30%
+     TOTAL = 100%
+
+   # Entidades:
+    Affiliate
+    Provider
+    ProviderType
+    Broker
+    Contractor
+    ServiceType
+    
+  
