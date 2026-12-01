@@ -12,8 +12,8 @@ public sealed class AuthorizationDetailConfiguration : IEntityTypeConfiguration<
       {
           table.HasCheckConstraint("CK_AuthorizationDetails_ClaimedAmount", "[ClaimedAmount] >= 0");
           table.HasCheckConstraint("CK_AuthorizationDetails_ArsAmount" , "[ArsAmount] >= 0");
-          table.HasCheckConstraint("CK_AuthorizationDetails_AffiliationAmount", "[AffiliationAmount] >= 0");
-          table.HasCheckConstraint("CK_AuthorizationDetails_Distribution", "[ArsAmount] + [AffiliationAmount] = [ClaimedAmount]");
+          table.HasCheckConstraint("CK_AuthorizationDetails_AffiliateAmount", "[AffiliateAmount] >= 0");
+          table.HasCheckConstraint("CK_AuthorizationDetails_Distribution", "[ArsAmount] + [AffiliateAmount] = [ClaimedAmount]");
       });
 
       builder.HasKey(x => x.Id);

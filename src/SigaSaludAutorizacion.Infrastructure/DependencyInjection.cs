@@ -10,7 +10,7 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("SigaSaludAutorizacionConnectionString");
+        var connectionString = configuration.GetConnectionString("SigaSaludAuthorization");
         
         services.AddDbContext<SigaSaludAutorizacionDbContext>(options =>
             options.UseSqlServer(connectionString));
