@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("cd8e03ae-fbb9-4d37-b3e6-ed4ec5139fac")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("SigaSaludAutorizacion.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f5f840b4598b0df94a4476433f7b5363110cc821")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e18726744f58121ca4686bff43be3043cdc3c738")]
 [assembly: System.Reflection.AssemblyProductAttribute("SigaSaludAutorizacion.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SigaSaludAutorizacion.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
