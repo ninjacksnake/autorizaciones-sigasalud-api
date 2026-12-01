@@ -19,6 +19,7 @@ public sealed class SigaSaludAutorizacionDbContext(
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<CatalogEntity>().UseTpcMappingStrategy(); // Configuración de la estrategia TPC para CatalogEntity y sus subclases
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(SigaSaludAutorizacionDbContext).Assembly);
     }
 }
