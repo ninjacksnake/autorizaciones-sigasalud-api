@@ -1,4 +1,5 @@
 using SigaSaludAutorizacion.Domain.Entities;
+using SigaSaludAutorizacion.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace SigaSaludAutorizacion.Infrastructure.Persistence.Context;

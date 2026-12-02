@@ -26,6 +26,7 @@ public sealed class AuthorizationDetailConfiguration : IEntityTypeConfiguration<
           .OnDelete(DeleteBehavior.Restrict);
       
       builder.HasIndex(x => x.ServiceTypeId);
+      builder.HasIndex("AuthorizationId");
       
     }
 }

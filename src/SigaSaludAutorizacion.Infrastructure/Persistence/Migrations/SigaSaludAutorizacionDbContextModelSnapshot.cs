@@ -267,6 +267,36 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("ProviderTypes", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("10000000-0000-0000-0000-000000000001"),
+                            Code = "MED",
+                            IsActive = true,
+                            Name = "Médico"
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-0000-0000-0000-000000000002"),
+                            Code = "CLI",
+                            IsActive = true,
+                            Name = "Clínica"
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-0000-0000-0000-000000000003"),
+                            Code = "FAR",
+                            IsActive = true,
+                            Name = "Farmacia"
+                        },
+                        new
+                        {
+                            Id = new Guid("10000000-0000-0000-0000-000000000004"),
+                            Code = "LAB",
+                            IsActive = true,
+                            Name = "Laboratorio"
+                        });
                 });
 
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.ServiceType", b =>
@@ -277,6 +307,43 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("ServiceTypes", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("20000000-0000-0000-0000-000000000001"),
+                            Code = "CON",
+                            IsActive = true,
+                            Name = "Consulta"
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-0000-0000-0000-000000000002"),
+                            Code = "EME",
+                            IsActive = true,
+                            Name = "Emergencia"
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-0000-0000-0000-000000000003"),
+                            Code = "HOS",
+                            IsActive = true,
+                            Name = "Hospitalización"
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-0000-0000-0000-000000000004"),
+                            Code = "LAB",
+                            IsActive = true,
+                            Name = "Laboratorio"
+                        },
+                        new
+                        {
+                            Id = new Guid("20000000-0000-0000-0000-000000000005"),
+                            Code = "IMG",
+                            IsActive = true,
+                            Name = "Imágenes"
+                        });
                 });
 
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.Affiliate", b =>
