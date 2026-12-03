@@ -1,13 +1,18 @@
 using SigaSaludAutorizacion.Domain.Entities;
 using SigaSaludAutorizacion.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace SigaSaludAutorizacion.Infrastructure.Persistence.Context;
 
-public sealed class SigaSaludAutorizacionDbContext(
-    DbContextOptions<SigaSaludAutorizacionDbContext> options) 
-    : DbContext(options)
+public class SigaSaludAutorizacionDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
 {
+
+    public SigaSaludAutorizacionDbContext(
+        DbContextOptions<SigaSaludAutorizacionDbContext> options)
+        : base(options)
+    {
+    }
     public DbSet<Authorization> Authorizations => Set<Authorization>();
     public DbSet<AuthorizationDetail> AuthorizationDetails => Set<AuthorizationDetail>();
     public DbSet<Affiliate> Affiliates => Set<Affiliate>();

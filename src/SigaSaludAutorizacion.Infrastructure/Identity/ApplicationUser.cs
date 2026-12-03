@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 
 namespace SigaSaludAutorizacion.Infrastructure.Identity;
-public sealed class ApplicationUser : IdentityUser
+public sealed class ApplicationUser : IdentityUser<Guid>
 {
     public string? FirstName { get; set; }
     public string? LastName { get; set; }
