@@ -5,3 +5,4 @@ bin\\Debug/
 .vs/
 *.user
 .DS_Store
+docs/
