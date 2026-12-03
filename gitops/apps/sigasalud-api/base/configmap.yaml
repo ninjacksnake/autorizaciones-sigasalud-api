@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sigasalud-api-config
+data:
+  ASPNETCORE_URLS: "http://+:8080"
+  Jwt__Issuer: "HealthAuthorization"
+  Jwt__Audience: "HealthAuthorization.Client"
+  Jwt__ExpiryMinutes: "15"
+  CostSharing__ArsPercentage: "0.70"
+  CostSharing__AffiliatePercentage: "0.30"
+  Outbox__Enabled: "true"
+  Database__AutoMigrate: "false"

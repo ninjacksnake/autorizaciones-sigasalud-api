@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: sigasalud-dev
+
+resources:
+  - ../../base
+
+images:
+  - name: sigasaludacr.azurecr.io/sigasalud-autorizaciones-api
+    newTag: latest
+
+patches:
+  - path: patch-deployment.yaml

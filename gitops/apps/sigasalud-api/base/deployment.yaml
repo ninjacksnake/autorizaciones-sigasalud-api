@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sigasalud-api
+  labels:
+    app: sigasalud-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sigasalud-api
+  template:
+    metadata:
+      labels:
+        app: sigasalud-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: sigasalud-api
+          image: sigasaludacr.azurecr.io/sigasalud-autorizaciones-api:latest
+          ports:
+            - containerPort: 8080
+              name: http
+          envFrom:
+            - configMapRef:
+                name: sigasalud-api-config
+            - secretRef:
+                name: sigasalud-api-secrets
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
