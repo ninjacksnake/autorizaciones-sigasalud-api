@@ -2,6 +2,8 @@
 bin/
 obj/
 bin\\Debug/
+TestResults/
+coverage*.xml
 .vs/
 *.user
 .DS_Store
