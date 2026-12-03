@@ -7,11 +7,9 @@ public class CostSharingPolicy
     public CostSharingPolicy(decimal arsPercentage, decimal affiliatePercentage)
     {
         if (arsPercentage < 0 || affiliatePercentage < 0)
-            throw new DomainException("ArsPercentage y AffiliatePercentage no pueden ser negativos");   
-        if (arsPercentage < 0 || arsPercentage > 70)
-            throw new DomainException("ArsPercentage debe estar entre 0 y 70");
-        if (affiliatePercentage < 0 || affiliatePercentage > 30)
-            throw new DomainException("AffiliatePercentage debe estar entre 0 y 30");
+            throw new DomainException("ArsPercentage y AffiliatePercentage no pueden ser negativos");
+        if (arsPercentage > 1m || affiliatePercentage > 1m)
+            throw new DomainException("Los porcentajes deben estar entre 0 y 1.");
         if (arsPercentage + affiliatePercentage != 1m)
             throw new DomainException("La suma de ArsPercentage y AffiliatePercentage debe ser igual a 100%");
       

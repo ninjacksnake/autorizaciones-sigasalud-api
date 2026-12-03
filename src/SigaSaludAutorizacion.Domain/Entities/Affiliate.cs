@@ -20,6 +20,8 @@ public sealed class Affiliate
     {
         if (contractingPartyId == Guid.Empty)
             throw new DomainException("El Id del contratante no puede estar vacío.");
+        if (brokerId == Guid.Empty)
+            throw new DomainException("El Id del intermediario no puede estar vacío.");
         if (string.IsNullOrWhiteSpace(firstName))
             throw new DomainException("El nombre del afiliado no puede estar vacío.");
         if (string.IsNullOrWhiteSpace(lastName))

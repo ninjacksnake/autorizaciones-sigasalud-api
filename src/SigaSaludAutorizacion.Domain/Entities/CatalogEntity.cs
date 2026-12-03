@@ -14,6 +14,8 @@ public abstract class CatalogEntity
     }
     protected CatalogEntity(string code, string name)
     {
+        if (string.IsNullOrWhiteSpace(code))
+            throw new DomainException("El código del catálogo no puede estar vacío.");
         if (string.IsNullOrWhiteSpace(name))
             throw new DomainException("El nombre del catálogo no puede estar vacío.");
 
