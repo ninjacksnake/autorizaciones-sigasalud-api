@@ -40,4 +40,21 @@ public sealed class AuthController : ControllerBase
 
         return Ok(result);
     }
+
+[HttpGet("me")]
+[Authorize]
+public IActionResult Me()
+{
+    return Ok(new
+    {
+        UserId = User.FindFirst("sub")?.Value,
+
+        Roles = User.FindAll("role")
+            .Select(x => x.Value),
+
+        Permissions = User.FindAll("permission")
+            .Select(x => x.Value)
+    });
+}
+
 }
