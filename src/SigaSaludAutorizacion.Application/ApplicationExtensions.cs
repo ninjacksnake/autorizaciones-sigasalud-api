@@ -1,6 +1,8 @@
 using FluentValidation;
-using SigaSaludAutorizacion.Application.Common.Behaviors;
+using Mapster;
 using Microsoft.Extensions.DependencyInjection;
+using SigaSaludAutorizacion.Application.Common.Behaviors;
+using SigaSaludAutorizacion.Application.Mapping;
 
 namespace SigaSaludAutorizacion.Application;
 
@@ -10,6 +12,10 @@ public static class ApplicationExtensions
         this IServiceCollection services)
     {
         var assembly = typeof(ApplicationExtensions).Assembly;
+
+        var mapperConfig = new TypeAdapterConfig();
+        AuthorizationMappingConfig.Register(mapperConfig);
+        services.AddSingleton(mapperConfig);
 
         services.AddMediatR(configuration =>
         {
