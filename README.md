@@ -155,4 +155,4 @@ dotnet test --collect:"XPlat Code Coverage"
 - **92 / 92 pruebas automatizadas** aprobadas (`30` Domain, `28` Application, `20` Infrastructure, `14` Api).
 - **83.40 % de cobertura de líneas** sobre código fuente (excluyendo migraciones autogeneradas y archivos generados en `obj/`).
 
-Para el detalle completo de decisiones de diseño, diagramas y guía de defensa técnica, consulta [docs/DECISIONES_TECNICAS.md](docs/DECISIONES_TECNICAS.md).
+Para el detalle completo de decisiones de diseño, diagramas y guía técnica, consulta [docs/DECISIONES_TECNICAS.md](docs/DECISIONES_TECNICAS.md).
