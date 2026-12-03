@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sigasalud-api
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: sigasalud-api
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Development"
+            - name: OpenApi__Enabled
+              value: "true"
