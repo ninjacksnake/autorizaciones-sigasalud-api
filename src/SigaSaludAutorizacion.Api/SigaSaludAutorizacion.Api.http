@@ -1,6 +1,68 @@
-@SigaSaludAutorizacion.Api_HostAddress = http://localhost:5127
+@HostAddress = http://localhost:5127
+@Token = replace_with_jwt_from_login
 
-GET {{SigaSaludAutorizacion.Api_HostAddress}}/weatherforecast/
+### Health Check
+GET {{HostAddress}}/health
 Accept: application/json
 
-###
+### Login (obtains JWT Bearer token)
+POST {{HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "AdminPassword123@"
+}
+
+### List Catalogs (seeded Affiliates, Providers, ProviderTypes, ServiceTypes, Brokers, ContractingParties)
+GET {{HostAddress}}/api/catalogs
+Authorization: Bearer {{Token}}
+
+### Create Authorization (with Idempotency-Key)
+POST {{HostAddress}}/api/authorizations
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+Idempotency-Key: req-auth-0001
+
+{
+  "affiliateId": "50000000-0000-0000-0000-000000000001",
+  "providerId": "60000000-0000-0000-0000-000000000002",
+  "details": [
+    {
+      "serviceTypeId": "20000000-0000-0000-0000-000000000001",
+      "claimedAmount": 1500.00
+    },
+    {
+      "serviceTypeId": "20000000-0000-0000-0000-000000000004",
+      "claimedAmount": 850.50
+    }
+  ]
+}
+
+### Get All Authorizations (fast Dapper paged query)
+GET {{HostAddress}}/api/authorizations?page=1&pageSize=20&isActive=true
+Authorization: Bearer {{Token}}
+
+### Get Authorization Detail by ID
+GET {{HostAddress}}/api/authorizations/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{Token}}
+
+### Update Authorization
+PUT {{HostAddress}}/api/authorizations/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "affiliateId": "50000000-0000-0000-0000-000000000001",
+  "providerId": "60000000-0000-0000-0000-000000000002",
+  "details": [
+    {
+      "serviceTypeId": "20000000-0000-0000-0000-000000000002",
+      "claimedAmount": 3000.00
+    }
+  ]
+}
+
+### Soft-Deactivate Authorization
+DELETE {{HostAddress}}/api/authorizations/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{Token}}
