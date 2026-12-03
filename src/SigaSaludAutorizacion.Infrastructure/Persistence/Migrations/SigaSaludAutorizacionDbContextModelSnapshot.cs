@@ -128,7 +128,6 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.Affiliate", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("BrokerId")
@@ -161,13 +160,47 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ContractingPartyId");
 
+                    b.HasIndex("IdentificationNumber")
+                        .IsUnique();
+
                     b.ToTable("Affiliates", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("50000000-0000-0000-0000-000000000001"),
+                            BrokerId = new Guid("40000000-0000-0000-0000-000000000001"),
+                            ContractingPartyId = new Guid("30000000-0000-0000-0000-000000000001"),
+                            FirstName = "Carlos",
+                            IdentificationNumber = "00112345678",
+                            IsActive = true,
+                            LastName = "Mendoza"
+                        },
+                        new
+                        {
+                            Id = new Guid("50000000-0000-0000-0000-000000000002"),
+                            BrokerId = new Guid("40000000-0000-0000-0000-000000000002"),
+                            ContractingPartyId = new Guid("30000000-0000-0000-0000-000000000001"),
+                            FirstName = "María",
+                            IdentificationNumber = "00187654321",
+                            IsActive = true,
+                            LastName = "Rodríguez"
+                        },
+                        new
+                        {
+                            Id = new Guid("50000000-0000-0000-0000-000000000003"),
+                            BrokerId = new Guid("40000000-0000-0000-0000-000000000002"),
+                            ContractingPartyId = new Guid("30000000-0000-0000-0000-000000000002"),
+                            FirstName = "Luis",
+                            IdentificationNumber = "40223456789",
+                            IsActive = true,
+                            LastName = "Peralta"
+                        });
                 });
 
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.Authorization", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("AffiliateId")
@@ -175,6 +208,10 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("IdempotencyKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
@@ -187,9 +224,16 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AffiliateId");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique()
+                        .HasFilter("[IdempotencyKey] IS NOT NULL");
 
                     b.HasIndex("ProviderId");
 
@@ -201,7 +245,6 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.AuthorizationDetail", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("AffiliateAmount")
@@ -212,7 +255,7 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<Guid?>("AuthorizationId")
+                    b.Property<Guid>("AuthorizationId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("ClaimedAmount")
@@ -243,7 +286,6 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.Broker", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Code")
@@ -270,6 +312,24 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("Brokers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("40000000-0000-0000-0000-000000000001"),
+                            Code = "BRK-001",
+                            IdentificationNumber = "130456789",
+                            IsActive = true,
+                            Name = "Corredores de Seguros del Caribe SRL"
+                        },
+                        new
+                        {
+                            Id = new Guid("40000000-0000-0000-0000-000000000002"),
+                            Code = "BRK-002",
+                            IdentificationNumber = "131987654",
+                            IsActive = true,
+                            Name = "Alianza Estratégica de Seguros SA"
+                        });
                 });
 
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.CatalogEntity", b =>
@@ -301,7 +361,6 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.ContractingParty", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Code")
@@ -328,12 +387,63 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("ContractingParties", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("30000000-0000-0000-0000-000000000001"),
+                            Code = "CTR-001",
+                            IsActive = true,
+                            Name = "Corporación Industrial Dominicana SA",
+                            TaxIdentificationNumber = "101234567"
+                        },
+                        new
+                        {
+                            Id = new Guid("30000000-0000-0000-0000-000000000002"),
+                            Code = "CTR-002",
+                            IsActive = true,
+                            Name = "Grupo Financiero Nacional SRL",
+                            TaxIdentificationNumber = "102765432"
+                        });
+                });
+
+            modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.OutboxMessage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Error")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<DateTime>("OccurredAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Payload")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ProcessedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("RetryCount")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProcessedAtUtc", "OccurredAtUtc");
+
+                    b.ToTable("OutboxMessages", (string)null);
                 });
 
             modelBuilder.Entity("SigaSaludAutorizacion.Domain.Entities.Provider", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("IdentificationNumber")
@@ -360,6 +470,40 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
                     b.HasIndex("ProviderTypeId");
 
                     b.ToTable("Providers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("60000000-0000-0000-0000-000000000001"),
+                            IdentificationNumber = "40111223344",
+                            IsActive = true,
+                            Name = "Dr. Alejandro Gómez (Cardiología)",
+                            ProviderTypeId = new Guid("10000000-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            Id = new Guid("60000000-0000-0000-0000-000000000002"),
+                            IdentificationNumber = "101556677",
+                            IsActive = true,
+                            Name = "Clínica Centro Médico Integral",
+                            ProviderTypeId = new Guid("10000000-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            Id = new Guid("60000000-0000-0000-0000-000000000003"),
+                            IdentificationNumber = "130889900",
+                            IsActive = true,
+                            Name = "Farmacia Salud Total",
+                            ProviderTypeId = new Guid("10000000-0000-0000-0000-000000000003")
+                        },
+                        new
+                        {
+                            Id = new Guid("60000000-0000-0000-0000-000000000004"),
+                            IdentificationNumber = "101990011",
+                            IsActive = true,
+                            Name = "Laboratorio Clínico Referencia",
+                            ProviderTypeId = new Guid("10000000-0000-0000-0000-000000000004")
+                        });
                 });
 
             modelBuilder.Entity("SigaSaludAutorizacion.Infrastructure.Identity.ApplicationRole", b =>
@@ -644,7 +788,8 @@ namespace SigaSaludAutorizacion.Infrastructure.Persistence.Migrations
                     b.HasOne("SigaSaludAutorizacion.Domain.Entities.Authorization", null)
                         .WithMany("Details")
                         .HasForeignKey("AuthorizationId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("SigaSaludAutorizacion.Domain.Entities.ServiceType", null)
                         .WithMany()
