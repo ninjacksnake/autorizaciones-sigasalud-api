@@ -1,31 +1,7 @@
 .env
-.env.*
-!.env.example
-
-# .NET build output
-[Bb]in/
-[Oo]bj/
-**/build/
-**/publish/
-**/TestResults/
+bin/
+obj/
+bin\\Debug/
+.vs/
 *.user
-*.suo
-*.cache
-project.lock.json
-
-# IDE files
-.vs/
-.vscode/
-.idea/
-*.sln.docstates
-
-# Logs and local databases
-Logs/
-*.log
-*.db
-*.sqlite
-
-# OS files
 .DS_Store
-Thumbs.db
-.vs/
