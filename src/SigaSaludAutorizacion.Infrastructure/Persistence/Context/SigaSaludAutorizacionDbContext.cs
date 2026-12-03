@@ -22,6 +22,7 @@ public class SigaSaludAutorizacionDbContext
     public DbSet<ContractingParty> ContractingParties => Set<ContractingParty>();
     public DbSet<ProviderType> ProviderTypes => Set<ProviderType>();
     public DbSet<ServiceType> ServiceTypes => Set<ServiceType>();
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
