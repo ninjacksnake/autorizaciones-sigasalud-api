@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SigaSaludAutorizacion.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9065ec62347f97f39cd305a1a990223d9aab03d2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e80f4bc2821540eac233a73f9e3b1c11f9ea94ed")]
 [assembly: System.Reflection.AssemblyProductAttribute("SigaSaludAutorizacion.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SigaSaludAutorizacion.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -5,7 +5,8 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace SigaSaludAutorizacion.Infrastructure.Persistence.Context;
 
-public class SigaSaludAutorizacionDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
+public class SigaSaludAutorizacionDbContext 
+    : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
 {
 
     public SigaSaludAutorizacionDbContext(
