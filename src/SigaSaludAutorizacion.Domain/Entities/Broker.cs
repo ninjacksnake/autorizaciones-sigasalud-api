@@ -10,17 +10,19 @@ public sealed class Broker
     public bool IsActive { get; private set; }
     private Broker() { }
 
-    public Broker(string code, string name, string IdentificationNumber)
+    public Broker(string code, string name, string identificationNumber)
     {
+        if (string.IsNullOrWhiteSpace(code))
+            throw new DomainException("El código del corredor no puede estar vacío.");
         if (string.IsNullOrWhiteSpace(name))
             throw new DomainException("El nombre del corredor no puede estar vacío.");
-        if (string.IsNullOrWhiteSpace(IdentificationNumber))
+        if (string.IsNullOrWhiteSpace(identificationNumber))
             throw new DomainException("El número de identificación tributaria del corredor no puede estar vacío.");
 
         Id = Guid.NewGuid();
         Code = code.Trim();
         Name = name.Trim();
-        IdentificationNumber = IdentificationNumber.Trim();
+        IdentificationNumber = identificationNumber.Trim();
         IsActive = true;
     }
 }

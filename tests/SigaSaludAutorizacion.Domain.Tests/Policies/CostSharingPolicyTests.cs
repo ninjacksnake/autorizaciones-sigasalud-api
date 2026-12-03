@@ -41,4 +41,11 @@ public class CostSharingPolicyTests
         Assert.Equal(0.80m, policy.ArsPercentage);
         Assert.Equal(0.20m, policy.AffiliatePercentage);
     }
+
+    [Fact]
+    public void Constructor_WithPercentageGreaterThanOne_ShouldThrowDomainException()
+    {
+        Assert.Throws<DomainException>(() => new CostSharingPolicy(1.10m, 0.00m));
+        Assert.Throws<DomainException>(() => new CostSharingPolicy(0.00m, 1.10m));
+    }
 }

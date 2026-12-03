@@ -42,7 +42,7 @@ public class SigaSaludAutorizacionDetailTest
                 negativeClaimedAmount, 
                 _policy));
         
-        Assert.Equal("ClaimedAmount no puede ser menor o igual a cero", exception.Message);
+        Assert.Equal("ClaimedAmount no puede ser negativo", exception.Message);
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public class SigaSaludAutorizacionDetailTest
     }
 
     [Fact]
-    public void Create_WithZeroAmount_ShouldThrowDomainException()
+    public void Create_WithZeroAmount_ShouldAllowZeroAmount()
     {
         // Arrange
         var serviceTypeId = Guid.NewGuid();

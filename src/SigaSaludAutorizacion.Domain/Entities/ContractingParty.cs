@@ -12,6 +12,8 @@ public sealed class ContractingParty
 
     public ContractingParty(string code, string name, string taxIdentificationNumber)
     {
+        if (string.IsNullOrWhiteSpace(code))
+            throw new DomainException("El código del contratante no puede estar vacío.");
         if (string.IsNullOrWhiteSpace(name))
             throw new DomainException("El nombre del contratante no puede estar vacío.");
         if (string.IsNullOrWhiteSpace(taxIdentificationNumber))
