@@ -2,7 +2,9 @@ using SigaSaludAutorizacion.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddInfrastructure(builder.Configuration);
+SigaSaludAutorizacion.Infrastructure.DependencyInjection.AddInfrastructure(
+	builder.Services,
+	builder.Configuration);
 
 builder.Services.AddControllers();
 

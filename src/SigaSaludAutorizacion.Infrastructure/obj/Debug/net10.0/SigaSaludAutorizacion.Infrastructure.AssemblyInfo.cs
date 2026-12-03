@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SigaSaludAutorizacion.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e80f4bc2821540eac233a73f9e3b1c11f9ea94ed")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3455016a51d08077d259a2d30330a26fb632650f")]
 [assembly: System.Reflection.AssemblyProductAttribute("SigaSaludAutorizacion.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SigaSaludAutorizacion.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
