@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/TestResults/
+.git/
+.github/
+.env
+.vs/
+.DS_Store
+tests/
+gitops/
+docs/
+*.md
