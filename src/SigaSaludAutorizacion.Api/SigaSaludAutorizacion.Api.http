@@ -97,3 +97,7 @@ Content-Type: application/json
   "identificationNumber": "00112345678",
   "isActive": true
 }
+
+### List Affiliates (paged and filterable)
+GET {{HostAddress}}/api/affiliates?page=1&pageSize=20&isActive=true
+Authorization: Bearer {{Token}}

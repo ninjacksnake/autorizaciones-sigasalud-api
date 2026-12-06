@@ -1,10 +1,12 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SigaSaludAutorizacion.Application.Commons.Models;
 using SigaSaludAutorizacion.Application.Features.Affiliates.Commands.CreateAffiliate;
 using SigaSaludAutorizacion.Application.Features.Affiliates.Commands.UpdateAffiliate;
 using SigaSaludAutorizacion.Application.Features.Affiliates.DTOs;
 using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliateById;
+using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliates;
 
 namespace SigaSaludAutorizacion.Api.Controllers;
 
@@ -58,6 +60,30 @@ public sealed class AffiliatesController : ControllerBase
             nameof(GetById),
             new { id = result.Id },
             result);
+    }
+
+    [HttpGet]
+    [ProducesResponseType(typeof(PagedResult<AffiliateResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<PagedResult<AffiliateResponse>>> GetAll(
+        [FromQuery] Guid? contractingPartyId,
+        [FromQuery] Guid? brokerId,
+        [FromQuery] bool? isActive,
+        [FromQuery] string? search,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
+    {
+        var query = new GetAffiliatesQuery(
+            contractingPartyId,
+            brokerId,
+            isActive,
+            search,
+            page,
+            pageSize);
+
+        var result = await _sender.Send(query, cancellationToken);
+        return Ok(result);
     }
 
     [HttpGet("{id:guid}")]

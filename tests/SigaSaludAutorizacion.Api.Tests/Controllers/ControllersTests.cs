@@ -8,6 +8,7 @@ using SigaSaludAutorizacion.Application.Features.Affiliates.Commands.CreateAffil
 using SigaSaludAutorizacion.Application.Features.Affiliates.Commands.UpdateAffiliate;
 using SigaSaludAutorizacion.Application.Features.Affiliates.DTOs;
 using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliateById;
+using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliates;
 using SigaSaludAutorizacion.Application.Features.Authentication.Commands.Login;
 using SigaSaludAutorizacion.Application.Features.Authorizations.Commands.CreateAuthorization;
 using SigaSaludAutorizacion.Application.Features.Authorizations.Commands.DeactivateAuthorization;
@@ -128,6 +129,11 @@ public class ControllersTests
 
         var getResult = await controller.GetById(id, CancellationToken.None);
         Assert.IsType<OkObjectResult>(getResult.Result);
+
+        var paged = new PagedResult<AffiliateResponse>([response], 1, 20, 1);
+        _sender.Send(Arg.Any<GetAffiliatesQuery>(), Arg.Any<CancellationToken>()).Returns(paged);
+        var getAllResult = await controller.GetAll(null, null, null, null);
+        Assert.IsType<OkObjectResult>(getAllResult.Result);
 
         var updateResult = await controller.Update(
             id,
