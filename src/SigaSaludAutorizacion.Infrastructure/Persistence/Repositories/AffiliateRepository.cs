@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using SigaSaludAutorizacion.Application.Abstractions.Persistence;
+using SigaSaludAutorizacion.Application.Commons.Models;
+using SigaSaludAutorizacion.Application.Features.Affiliates.DTOs;
+using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliates;
 using SigaSaludAutorizacion.Domain.Entities;
 using SigaSaludAutorizacion.Infrastructure.Persistence.Context;
 
@@ -19,6 +22,56 @@ public sealed class AffiliateRepository : IAffiliateRepository
         CancellationToken cancellationToken = default)
     {
         return _dbContext.Affiliates.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+    }
+
+    public async Task<PagedResult<AffiliateResponse>> GetPagedAsync(
+        GetAffiliatesQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        var baseQuery = _dbContext.Affiliates.AsNoTracking();
+
+        if (query.ContractingPartyId.HasValue)
+        {
+            baseQuery = baseQuery.Where(x => x.ContractingPartyId == query.ContractingPartyId.Value);
+        }
+
+        if (query.BrokerId.HasValue)
+        {
+            baseQuery = baseQuery.Where(x => x.BrokerId == query.BrokerId.Value);
+        }
+
+        if (query.IsActive.HasValue)
+        {
+            baseQuery = baseQuery.Where(x => x.IsActive == query.IsActive.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var term = query.Search.Trim();
+            baseQuery = baseQuery.Where(x =>
+                x.FirstName.Contains(term) ||
+                x.LastName.Contains(term) ||
+                x.IdentificationNumber.Contains(term));
+        }
+
+        var totalCount = await baseQuery.CountAsync(cancellationToken);
+
+        var items = await baseQuery
+            .OrderBy(x => x.FirstName)
+            .ThenBy(x => x.LastName)
+            .Skip((query.Page - 1) * query.PageSize)
+            .Take(query.PageSize)
+            .Select(x => new AffiliateResponse(
+                x.Id,
+                x.ContractingPartyId,
+                x.BrokerId,
+                x.FirstName,
+                x.LastName,
+                x.IdentificationNumber,
+                x.IsActive))
+            .ToListAsync(cancellationToken);
+
+        return new PagedResult<AffiliateResponse>(items, query.Page, query.PageSize, totalCount);
     }
 
     public Task<bool> IdentificationNumberExistsAsync(

@@ -1,3 +1,6 @@
+using SigaSaludAutorizacion.Application.Commons.Models;
+using SigaSaludAutorizacion.Application.Features.Affiliates.DTOs;
+using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliates;
 using SigaSaludAutorizacion.Domain.Entities;
 
 namespace SigaSaludAutorizacion.Application.Abstractions.Persistence;
@@ -6,6 +9,10 @@ public interface IAffiliateRepository
 {
     Task<Affiliate?> GetByIdAsync(
         Guid id,
+        CancellationToken cancellationToken = default);
+
+    Task<PagedResult<AffiliateResponse>> GetPagedAsync(
+        GetAffiliatesQuery query,
         CancellationToken cancellationToken = default);
 
     Task<bool> IdentificationNumberExistsAsync(

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliates;
 using SigaSaludAutorizacion.Domain.Entities;
 using SigaSaludAutorizacion.Infrastructure.Persistence.Context;
 using SigaSaludAutorizacion.Infrastructure.Persistence.Repositories;
@@ -42,5 +43,23 @@ public class AffiliateRepositoryTests
         Assert.True(await repo.IdentificationNumberExistsAsync("00112233"));
         Assert.False(await repo.IdentificationNumberExistsAsync("00112233", excludeAffiliateId: affiliate.Id));
         Assert.False(await repo.IdentificationNumberExistsAsync("99999999"));
+
+        var inactive = new Affiliate(party.Id, broker.Id, "Carlos", "Ruiz", "00998877");
+        inactive.Update(party.Id, broker.Id, "Carlos", "Ruiz", "00998877", false);
+        await repo.AddAsync(inactive);
+        await repo.SaveChangesAsync();
+
+        var activeOnly = await repo.GetPagedAsync(new GetAffiliatesQuery(IsActive: true));
+        Assert.Single(activeOnly.Items);
+        Assert.Equal("00112233", activeOnly.Items[0].IdentificationNumber);
+
+        var searchResult = await repo.GetPagedAsync(new GetAffiliatesQuery(
+            ContractingPartyId: party.Id,
+            BrokerId: broker.Id,
+            Search: "Ruiz",
+            Page: 1,
+            PageSize: 10));
+        Assert.Single(searchResult.Items);
+        Assert.Equal("00998877", searchResult.Items[0].IdentificationNumber);
     }
 }

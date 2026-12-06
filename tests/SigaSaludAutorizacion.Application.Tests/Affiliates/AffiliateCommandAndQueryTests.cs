@@ -1,9 +1,12 @@
 using NSubstitute;
 using SigaSaludAutorizacion.Application.Abstractions.Persistence;
 using SigaSaludAutorizacion.Application.Commons.Exceptions;
+using SigaSaludAutorizacion.Application.Commons.Models;
 using SigaSaludAutorizacion.Application.Features.Affiliates.Commands.CreateAffiliate;
 using SigaSaludAutorizacion.Application.Features.Affiliates.Commands.UpdateAffiliate;
+using SigaSaludAutorizacion.Application.Features.Affiliates.DTOs;
 using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliateById;
+using SigaSaludAutorizacion.Application.Features.Affiliates.Queries.GetAffiliates;
 using SigaSaludAutorizacion.Domain.Entities;
 
 namespace SigaSaludAutorizacion.Application.Tests.Affiliates;
@@ -144,5 +147,21 @@ public class AffiliateCommandAndQueryTests
         var updateValidator = new UpdateAffiliateCommandValidator();
         Assert.False(updateValidator.Validate(new UpdateAffiliateCommand(Guid.Empty, Guid.Empty, Guid.Empty, "", "", "")).IsValid);
         Assert.True(updateValidator.Validate(new UpdateAffiliateCommand(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), "Ana", "Gómez", "001")).IsValid);
+    }
+
+    [Fact]
+    public async Task GetAffiliates_QueryHandlerAndValidator_ShouldDelegateAndValidate()
+    {
+        var query = new GetAffiliatesQuery(Page: 1, PageSize: 10);
+        var expected = new PagedResult<AffiliateResponse>([], 1, 10, 0);
+        _repository.GetPagedAsync(query, Arg.Any<CancellationToken>()).Returns(expected);
+
+        var handler = new GetAffiliatesQueryHandler(_repository);
+        var result = await handler.Handle(query, CancellationToken.None);
+        Assert.Same(expected, result);
+
+        var validator = new GetAffiliatesQueryValidator();
+        Assert.False(validator.Validate(new GetAffiliatesQuery(Page: 0, PageSize: 200)).IsValid);
+        Assert.True(validator.Validate(new GetAffiliatesQuery(Page: 1, PageSize: 20, Search: "Ana")).IsValid);
     }
 }
