@@ -87,6 +87,26 @@ public class MasterEntitiesAndOutboxTests
     }
 
     [Fact]
+    public void Affiliate_Update_ShouldModifyFieldsAndValidate()
+    {
+        var affiliate = new Affiliate(Guid.NewGuid(), Guid.NewGuid(), "Juan", "Pérez", "001");
+        var newPartyId = Guid.NewGuid();
+        var newBrokerId = Guid.NewGuid();
+
+        affiliate.Update(newPartyId, newBrokerId, " Carlos ", " Ruiz ", " 002 ", false);
+
+        Assert.Equal(newPartyId, affiliate.ContractingPartyId);
+        Assert.Equal(newBrokerId, affiliate.BrokerId);
+        Assert.Equal("Carlos", affiliate.FirstName);
+        Assert.Equal("Ruiz", affiliate.LastName);
+        Assert.Equal("002", affiliate.IdentificationNumber);
+        Assert.False(affiliate.IsActive);
+
+        Assert.Throws<DomainException>(() =>
+            affiliate.Update(Guid.Empty, newBrokerId, "Carlos", "Ruiz", "002", true));
+    }
+
+    [Fact]
     public void Provider_Constructor_ShouldValidateAndInitialize()
     {
         var typeId = Guid.NewGuid();

@@ -66,3 +66,34 @@ Content-Type: application/json
 ### Soft-Deactivate Authorization
 DELETE {{HostAddress}}/api/authorizations/00000000-0000-0000-0000-000000000000
 Authorization: Bearer {{Token}}
+
+### Create Affiliate
+POST {{HostAddress}}/api/affiliates
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "contractingPartyId": "30000000-0000-0000-0000-000000000001",
+  "brokerId": "40000000-0000-0000-0000-000000000001",
+  "firstName": "Laura",
+  "lastName": "Martínez",
+  "identificationNumber": "40299887766"
+}
+
+### Get Affiliate by ID
+GET {{HostAddress}}/api/affiliates/50000000-0000-0000-0000-000000000001
+Authorization: Bearer {{Token}}
+
+### Update Affiliate
+PUT {{HostAddress}}/api/affiliates/50000000-0000-0000-0000-000000000001
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "contractingPartyId": "30000000-0000-0000-0000-000000000001",
+  "brokerId": "40000000-0000-0000-0000-000000000002",
+  "firstName": "Carlos",
+  "lastName": "Mendoza",
+  "identificationNumber": "00112345678",
+  "isActive": true
+}

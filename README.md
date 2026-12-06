@@ -84,6 +84,20 @@ Las migraciones siembran automáticamente catálogos listos para pruebas (tambi�
 
 ## Endpoints principales y ejemplos (`curl`)
 
+
+
+### Setear un Secret en local para insertar el usuario administrador
+```bash
+dotnet user-secrets set "SeedAdmin:Enabled" "true" --project src/SigaSaludAutorizacion.Api
+dotnet user-secrets set "SeedAdmin:Email" "[EMAIL_ADDRESS]" --project src/SigaSaludAutorizacion.Api
+dotnet user-secrets set "SeedAdmin:Password" 'AdminPassword123@' --project src/SigaSaludAutorizacion.Api
+```
+## revisar el Secret en local para verificaciones
+```bash
+dotnet user-secrets list --project src/SigaSaludAutorizacion.Api | grep SeedAdmin
+```
+
+
 ### 1. Obtener Token JWT
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:5127/api/auth/login \
@@ -137,6 +151,9 @@ curl -s -X PUT "http://localhost:5127/api/authorizations/<AUTHORIZATION_ID>" \
     ]
   }'
 ```
+### probar en el navegador
+http://localhost:5127/scalar/v1
+
 
 ### 7. Desactivar Autorización (Soft-Delete)
 ```bash

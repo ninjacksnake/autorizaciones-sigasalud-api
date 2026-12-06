@@ -78,6 +78,7 @@ public static class InfrastructureExtensions
 
         services.AddScoped<IAuthorizationWriteRepository, AuthorizationWriteRepository>();
         services.AddScoped<IAuthorizationReadRepository, AuthorizationReadRepository>();
+        services.AddScoped<IAffiliateRepository, AffiliateRepository>();
         services.AddSingleton<IIntegrationEventPublisher, LoggingIntegrationEventPublisher>();
 
         if (configuration.GetValue("Outbox:Enabled", true))
